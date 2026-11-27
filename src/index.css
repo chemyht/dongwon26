@@ -1,0 +1,43 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Noto Sans KR', Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+  --color-ink: #1e293b;
+  --color-sub: #475569;
+  --color-mute: #94a3b8;
+  --color-line: #e2e8f0;
+  --color-soft: #f8fafc;
+  --color-navy: #2c4a7c;
+  --color-navy-dark: #22396b;
+  --color-navy-tint: #eef2f8;
+  --color-warn: #b45309;
+  --color-warn-tint: #fdf6e7;
+  --color-due: #b42318;
+  --color-due-tint: #fdf1f0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: var(--color-soft);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  letter-spacing: -0.2px;
+  -webkit-font-smoothing: antialiased;
+}
+.num {
+  font-variant-numeric: tabular-nums;
+}
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--color-navy);
+  outline-offset: 2px;
+}
