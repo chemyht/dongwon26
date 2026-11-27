@@ -30,7 +30,9 @@ export const HOLIDAYS: Record<string, string> = {
 };
 
 const FIX_DETAILS = [
-  '점검 스프레드시트를 참고하여 오류 내용 수정 후 확인란에 체크',
+  '점검 스프레드시트를 참고하여 오류 내용 수정 후 {담당교사/담임교사 수정 후 서명}에 이름 입력',
+  '{수정할 내용}은 수정 후에도 지우지 않기 (점검 결과 기록으로 결재)',
+  '13시까지 마쳐야 점검하지 않은 선생님께 개별 연락을 드릴 수 있습니다',
   '주소를 잘못 찾은 내용이 있으면 해당 선생님 시트로 옮겨 주세요',
 ];
 
@@ -55,8 +57,8 @@ export const SCHEDULES: Schedule[] = [
   },
   {
     id: 'check1',
-    start: '2026-12-14',
-    end: '2026-12-17',
+    start: '2026-12-07',
+    end: '2026-12-11',
     title: '1차 점검 (입력 마무리·출력)',
     summary: '나이스 자료반영 → 검증 → 출력1~10 / 교과는 과세특 출력',
     details: [
@@ -71,7 +73,7 @@ export const SCHEDULES: Schedule[] = [
   },
   {
     id: 'input-done',
-    start: '2026-12-17',
+    start: '2026-12-11',
     title: '모든 내용 입력 완료',
     summary: '점검 시트 기본자료 입력 완료 (자유학기 과세특 1기, 행특 포함)',
     roles: ['homeroom', 'subject'],
@@ -80,7 +82,7 @@ export const SCHEDULES: Schedule[] = [
   },
   {
     id: 'club-done',
-    start: '2026-12-17',
+    start: '2026-12-11',
     title: '동아리 특기사항 작성 완료',
     summary: '작성은 동아리 담임, 출력은 담임교사가 1차 점검 때 함께',
     details: [
@@ -93,7 +95,7 @@ export const SCHEDULES: Schedule[] = [
   },
   {
     id: 'free1-done',
-    start: '2026-12-17',
+    start: '2026-12-11',
     title: '자유학기 1기 과세특 입력 완료',
     summary: '1학년 자유학기 1기 세부능력 및 특기사항',
     roles: ['freesem'],
@@ -102,7 +104,7 @@ export const SCHEDULES: Schedule[] = [
   },
   {
     id: 'submit1',
-    start: '2026-12-18',
+    start: '2026-12-17',
     time: '16:00',
     title: '1차 점검 출력물 제출',
     summary: `${PLACE} · 양면 출력`,
@@ -126,15 +128,15 @@ export const SCHEDULES: Schedule[] = [
   },
   {
     id: 'check2',
-    start: '2026-12-21',
-    end: '2026-12-23',
+    start: '2026-12-18',
+    end: '2026-12-22',
     title: '2차 점검 (항목 담당)',
     summary: '빨간 펜으로 밑줄 → 점검 스프레드시트에 작성',
     details: [
       `${PLACE}에서 2차 점검표와 담당 항목별 출력물 수령`,
       '학교생활기록부 항목별 출력물 점검 및 오류 확인',
       '확인된 오류에 빨간색 펜으로 밑줄',
-      '해당 내용을 생기부 점검 스프레드시트에 직접 작성',
+      '해당 내용을 생기부 점검 스프레드시트에 직접 작성 후 {점검자 기록 후 서명}에 이름 입력',
     ],
     roles: TEACHERS,
     kind: 'check',
@@ -142,7 +144,7 @@ export const SCHEDULES: Schedule[] = [
   },
   {
     id: 'check2-end',
-    start: '2026-12-23',
+    start: '2026-12-22',
     time: '16:00',
     title: '2차 점검 마감',
     summary: '3차 항목 담당 교사에게 출력물·점검표 전달',
@@ -152,7 +154,7 @@ export const SCHEDULES: Schedule[] = [
   },
   {
     id: 'fix1',
-    start: '2026-12-24',
+    start: '2026-12-23',
     time: '13:00',
     title: '오류 수정 · 확인란 체크',
     summary: '점검 스프레드시트 참고하여 수정',
@@ -170,7 +172,7 @@ export const SCHEDULES: Schedule[] = [
     details: [
       '학교생활기록부 항목별 출력물 점검 및 오류 확인',
       '추가 오류에 파란색 펜으로 밑줄',
-      '해당 내용을 생기부 점검 스프레드시트에 직접 작성',
+      '해당 내용을 생기부 점검 스프레드시트에 직접 작성 후 {점검자 기록 후 서명}에 이름 입력',
     ],
     roles: TEACHERS,
     kind: 'check',
@@ -215,7 +217,7 @@ export const SCHEDULES: Schedule[] = [
     details: [
       '학교생활기록부 항목별 출력물 점검 및 오류 확인, 점검표 작성',
       '추가 오류에 초록색 펜으로 밑줄',
-      '해당 내용을 생기부 점검 스프레드시트에 직접 작성',
+      '해당 내용을 생기부 점검 스프레드시트에 직접 작성 후 {점검자 기록 후 서명}에 이름 입력',
     ],
     roles: TEACHERS,
     kind: 'check',
@@ -282,4 +284,38 @@ export const NEIS_GUIDE = {
     '(1학년)자유학기활동',
   ],
   note: "창체 시수가 0인데 특기사항이 있어 오류가 나면 '교육과정에 편제되지 않음'이라고 입력해 주세요.",
+};
+
+/** 생기부 점검 스프레드시트 (구글 시트) */
+export const SHEET_URL = 'https://docs.google.com/spreadsheets/d/1QmFKs5T6FjKgVF3Y_D3qyuSJKjZBE8jpvz8LCVx7Poc/edit?usp=sharing';
+
+/** 점검 스프레드시트 작성 방법 */
+export const SHEET_GUIDE = {
+  warning:
+    '{수정할 내용}에 입력된 내용은 학교생활기록부를 수정한 뒤에도 절대 삭제하면 안 됩니다. 수정 여부를 확인하고, 점검 결과 기록으로 남겨 결재를 받아야 합니다.',
+  sections: [
+    {
+      title: '점검 후 수정할 내용 작성 (항목 담당 교사)',
+      steps: [
+        '점검한 학년·반 탭 선택',
+        '{점검 항목}은 필터 박스에서 선택하여 자동 입력, 나머지는 관련 내용 직접 입력',
+        '내용 작성 후 {점검자 기록 후 서명}에 성명 입력',
+      ],
+    },
+    {
+      title: '점검 결과 확인',
+      steps: [
+        '담임교사: 자신이 담임인 반 탭 선택 후, 점검 항목 중 담임교사 입력 항목 확인',
+        '담당교사: 자신이 학생부를 기록한 반 탭 선택 후, 점검 항목과 과목(또는 반) 확인',
+      ],
+    },
+    {
+      title: '오류 수정 후 작성',
+      steps: [
+        '오류 수정 후 {수정할 내용}은 지우지 않고 {담당교사 수정 후 서명} 또는 {담임교사 수정 후 서명}에 성명 입력',
+        '오류가 아니라고 생각할 때: {수정 불필요 사유 기록}에 내용 입력 후 수정 후 서명란에 성명 입력',
+      ],
+    },
+  ],
+  tip: '세특은 과목 앞에 (1학기), (2학기)를 붙여 주세요. 예) (1학기) 국어',
 };

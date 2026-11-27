@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { NEIS_GUIDE } from '../data/schedules';
+import { NEIS_GUIDE, SHEET_GUIDE, SHEET_URL } from '../data/schedules';
 import { dLabel, diffDays } from '../lib/date';
 import { STATUS_LABEL, dateText, roleNames, statusOf } from '../lib/schedule';
 import type { Schedule } from '../types/schedule';
@@ -62,12 +62,19 @@ export function DetailModal({ title, items, today, checked, onToggle, onCopy, on
                 ))}
               </ul>
             )}
-            <div className="mt-3 flex items-center justify-between">
-              <span className="text-[12.5px] text-sub">대상: {roleNames(s.roles)}</span>
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+              <span className="min-w-[200px] flex-1 text-[12.5px] text-sub">대상: {roleNames(s.roles)}</span>
               {s.kind !== 'school' && (
+                <div className="flex shrink-0 gap-2 whitespace-nowrap">
+                {(s.kind === 'check' || s.kind === 'fix') && (
+                  <a href={SHEET_URL} target="_blank" rel="noopener noreferrer" className="flex h-8 items-center rounded-md bg-navy px-3 text-[13px] font-semibold text-white hover:bg-navy-dark">
+                    점검 스프레드시트 열기 ↗
+                  </a>
+                )}
                 <button onClick={() => onCopy(s)} className="h-8 rounded-md border border-line px-3 text-[13px] font-semibold text-sub hover:border-navy hover:text-navy">
                   안내 문구 복사
                 </button>
+                </div>
               )}
             </div>
           </article>
@@ -95,6 +102,28 @@ export function GuideModal({ onClose }: { onClose: () => void }) {
         ))}
       </ul>
       <p className="mt-5 rounded-md border border-[#efd9b0] bg-warn-tint px-4 py-3 text-[13.5px] text-warn">{NEIS_GUIDE.note}</p>
+    </Shell>
+  );
+}
+
+export function SheetGuideModal({ onClose }: { onClose: () => void }) {
+  return (
+    <Shell title="점검 스프레드시트 작성 방법" onClose={onClose}>
+      <p className="rounded-md border border-[#f3d0cc] bg-due-tint px-4 py-3 text-[13.5px] font-medium leading-relaxed text-due">{SHEET_GUIDE.warning}</p>
+      {SHEET_GUIDE.sections.map((sec) => (
+        <section key={sec.title} className="mt-5">
+          <h3 className="text-[14px] font-bold text-navy">{sec.title}</h3>
+          <ol className="mt-2 list-decimal space-y-1.5 pl-5 text-[14px] leading-relaxed">
+            {sec.steps.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ol>
+        </section>
+      ))}
+      <p className="mt-5 rounded-md bg-soft px-4 py-3 text-[13.5px] text-sub">{SHEET_GUIDE.tip}</p>
+      <a href={SHEET_URL} target="_blank" rel="noopener noreferrer" className="mt-5 flex h-10 items-center justify-center rounded-md bg-navy text-[14px] font-bold text-white hover:bg-navy-dark">
+        점검 스프레드시트 열기 ↗
+      </a>
     </Shell>
   );
 }

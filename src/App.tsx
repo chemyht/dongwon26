@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import Calendar, { initialMonth } from './components/Calendar';
 import Header from './components/Header';
-import { DetailModal, GuideModal } from './components/Modals';
+import { DetailModal, GuideModal, SheetGuideModal } from './components/Modals';
 import RoleFilter from './components/RoleFilter';
 import ScheduleList from './components/ScheduleList';
 import { ROLES, SCHEDULES } from './data/schedules';
@@ -30,7 +30,7 @@ function save(k: string, v: unknown) {
 
 const SORTED = [...SCHEDULES].sort((a, b) => a.start.localeCompare(b.start) || (a.time ?? '99').localeCompare(b.time ?? '99'));
 
-type Modal = { kind: 'detail'; title: string; items: Schedule[] } | { kind: 'guide' } | null;
+type Modal = { kind: 'detail'; title: string; items: Schedule[] } | { kind: 'guide' } | { kind: 'sheet' } | null;
 
 export default function App() {
   const [today, setToday] = useState(todayStr());
@@ -100,7 +100,7 @@ export default function App() {
 
   return (
     <div className="flex h-full min-h-[680px] flex-col">
-      <Header today={today} list={list} checked={checked} onOpen={openOne} />
+      <Header today={today} list={list} checked={checked} onOpen={openOne} onSheetGuide={() => setModal({ kind: 'sheet' })} />
       <RoleFilter
         value={filter}
         counts={counts}
@@ -134,6 +134,7 @@ export default function App() {
         />
       )}
       {modal?.kind === 'guide' && <GuideModal onClose={() => setModal(null)} />}
+      {modal?.kind === 'sheet' && <SheetGuideModal onClose={() => setModal(null)} />}
       <div
         role="status"
         className={`pointer-events-none fixed bottom-6 left-1/2 z-[60] -translate-x-1/2 rounded-lg bg-ink px-5 py-3 text-[14px] font-semibold text-white transition-opacity ${

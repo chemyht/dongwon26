@@ -1,4 +1,4 @@
-import { APP_TITLE, SCHOOL } from '../data/schedules';
+import { APP_TITLE, SCHOOL, SHEET_URL } from '../data/schedules';
 import { addDays, dLabel, diffDays, fmtDot, parse, ymd } from '../lib/date';
 import { endOf, isDeadline } from '../lib/schedule';
 import type { Schedule } from '../types/schedule';
@@ -8,6 +8,7 @@ interface Props {
   list: Schedule[];
   checked: Record<string, boolean>;
   onOpen: (s: Schedule) => void;
+  onSheetGuide: () => void;
 }
 
 function Stat({ label, children }: { label: string; children: React.ReactNode }) {
@@ -19,7 +20,7 @@ function Stat({ label, children }: { label: string; children: React.ReactNode })
   );
 }
 
-export default function Header({ today, list, checked, onOpen }: Props) {
+export default function Header({ today, list, checked, onOpen, onSheetGuide }: Props) {
   const work = list.filter((s) => s.kind !== 'school');
   const todayItems = work.filter((s) => s.start <= today && today <= endOf(s));
   const ongoing = work.filter((s) => s.kind === 'check' && s.start <= today && today <= endOf(s))[0];
@@ -42,8 +43,30 @@ export default function Header({ today, list, checked, onOpen }: Props) {
           <div className="text-[13px] font-bold text-navy">{SCHOOL} · 교무기획부</div>
           <h1 className="mt-0.5 text-[24px] font-extrabold leading-tight tracking-[-0.6px]">{APP_TITLE}</h1>
         </div>
-        <div className="text-right text-[13px] text-sub">
-          기준일 <b className="num ml-1 text-[15px] text-ink">{fmtDot(today)}</b>
+        <div className="flex items-center gap-5">
+          <div className="text-right text-[13px] text-sub">
+            기준일 <b className="num ml-1 text-[15px] text-ink">{fmtDot(today)}</b>
+          </div>
+          <div className="flex items-stretch overflow-hidden rounded-lg border border-navy">
+            <a
+              href={SHEET_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2.5 bg-navy py-2 pl-3.5 pr-4 text-white transition-colors hover:bg-navy-dark"
+            >
+              <SheetIcon />
+              <span className="leading-tight">
+                <span className="block text-[14.5px] font-bold">점검 스프레드시트 열기</span>
+                <span className="block text-[11.5px] font-medium text-white/75">오류 기록 · 수정 확인 · 서명</span>
+              </span>
+              <svg viewBox="0 0 16 16" className="ml-1 h-3.5 w-3.5 opacity-80" aria-hidden="true">
+                <path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </a>
+            <button onClick={onSheetGuide} className="bg-white px-3.5 text-[13px] font-semibold text-navy hover:bg-navy-tint">
+              작성 방법
+            </button>
+          </div>
         </div>
       </div>
       <div className="mx-auto grid max-w-[1600px] grid-cols-4 px-8 pb-4">
@@ -82,5 +105,14 @@ export default function Header({ today, list, checked, onOpen }: Props) {
         </Stat>
       </div>
     </header>
+  );
+}
+
+function SheetIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-6 w-6 shrink-0" aria-hidden="true">
+      <rect x="3.5" y="3.5" width="17" height="17" rx="2.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
+      <path d="M3.5 9h17M3.5 14.5h17M9.5 9v11.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
+    </svg>
   );
 }
